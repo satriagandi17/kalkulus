@@ -591,6 +591,8 @@
       document.getElementById('opt-box-vmax').textContent = `${formatNum(vMax)} cm³`;
       document.getElementById('opt-box-dims').textContent = `${formatNum(pAkhir)} × ${formatNum(lAkhir)} × ${formatNum(tAkhir)} cm`;
       document.getElementById('opt-box-xrej').textContent = `x₂ = ${formatNum(xRej)} cm`;
+      const domainLimitEl = document.getElementById('opt-box-domain-limit');
+      if (domainLimitEl) domainLimitEl.textContent = formatNum(xMaxDomain);
 
       // Update Slider 3D
       const slider = document.getElementById('opt-box-slider');

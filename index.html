@@ -325,7 +325,7 @@
               1. Simulasi Kapasitas (Grid Packing Diskrit)
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Menguji berapa banyak unit barang berdimensi tetap yang dapat disusun secara ortogonal di dalam wadah yang sudah ada. Menggunakan fungsi lantai ($\lfloor P/a \rfloor$) pada berbagai orientasi rotasi agar memperhitungkan ruang mati (<em>dead space</em>) secara realistis, bukan sekadar membagi volume total.
+              Menguji berapa banyak unit barang berdimensi tetap yang dapat disusun secara ortogonal di dalam wadah yang sudah ada. Menggunakan fungsi lantai (⌊<i>P</i>/<i>a</i>⌋) pada berbagai orientasi rotasi agar memperhitungkan ruang mati (<em>dead space</em>) secara realistis, bukan sekadar membagi volume total.
             </p>
           </div>
           <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
@@ -334,7 +334,7 @@
               2. Optimasi Geometri (Kalkulus Diferensial Kontinu)
             </div>
             <p class="text-xs text-slate-700 leading-relaxed">
-              Menentukan ukuran desain wadah baru dari bahan baku terbatas (lembaran karton $P \times L$ atau luas permukaan $A$) agar menghasilkan volume paling besar. Titik kritis dicari melalui $V'(x) = 0$ dan dibuktikan sebagai nilai maksimum global pada domain melalui uji turunan kedua $V''(x) < 0$.
+              Menentukan ukuran desain wadah baru dari bahan baku terbatas (lembaran karton <i>P</i> × <i>L</i> atau luas permukaan <i>A</i>) agar menghasilkan volume paling besar. Titik kritis dicari melalui <i>V'</i>(<i>x</i>) = 0 dan dibuktikan sebagai nilai maksimum global pada domain melalui uji turunan kedua <i>V''</i>(<i>x</i>) &lt; 0.
             </p>
           </div>
         </div>
@@ -374,13 +374,13 @@
                 <label class="cursor-pointer">
                   <input type="radio" name="container-shape" value="balok" checked class="peer sr-only" onchange="toggleContainerFields()" />
                   <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 text-center text-sm font-semibold transition">
-                    Balok ($p \times l \times t$)
+                    Balok (<i>p</i> × <i>l</i> × <i>t</i>)
                   </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="container-shape" value="tabung" class="peer sr-only" onchange="toggleContainerFields()" />
                   <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 text-center text-sm font-semibold transition">
-                    Tabung ($\pi r^2 t$)
+                    Tabung (π<i>r</i><sup>2</sup><i>t</i>)
                   </div>
                 </label>
               </div>
@@ -389,21 +389,21 @@
             <!-- Input Dimensi Balok -->
             <div id="container-balok-fields" class="grid grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Panjang ($p$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Panjang (<i>p</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="container-length" placeholder="40" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateContainerPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Lebar ($l$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Lebar (<i>l</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="container-width" placeholder="30" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateContainerPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi ($t$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi (<i>t</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="container-height-balok" placeholder="25" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateContainerPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
@@ -414,15 +414,15 @@
             <!-- Input Dimensi Tabung -->
             <div id="container-tabung-fields" class="hidden grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Diameter ($d$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Diameter (<i>d</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="container-diameter" placeholder="20" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateContainerPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">Jari-jari ($r$): <span id="container-radius-hint" class="font-mono font-semibold text-slate-700">0.00 cm</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">Jari-jari (<i>r</i>): <span id="container-radius-hint" class="font-mono font-semibold text-slate-700">0.00 cm</span></p>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi ($t$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi (<i>t</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="container-height-tabung" placeholder="30" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateContainerPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
@@ -482,13 +482,13 @@
                 <label class="cursor-pointer">
                   <input type="radio" name="item-shape" value="balok" class="peer sr-only" onchange="toggleItemFields()" />
                   <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 text-center text-sm font-semibold transition">
-                    Balok ($p \times l \times t$)
+                    Balok (<i>p</i> × <i>l</i> × <i>t</i>)
                   </div>
                 </label>
                 <label class="cursor-pointer">
                   <input type="radio" name="item-shape" value="tabung" checked class="peer sr-only" onchange="toggleItemFields()" />
                   <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 text-center text-sm font-semibold transition">
-                    Tabung ($\pi r^2 t$)
+                    Tabung (π<i>r</i><sup>2</sup><i>t</i>)
                   </div>
                 </label>
               </div>
@@ -497,21 +497,21 @@
             <!-- Input Dimensi Balok -->
             <div id="item-balok-fields" class="hidden grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Panjang ($p$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Panjang (<i>p</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="item-length" placeholder="10" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateItemPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Lebar ($l$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Lebar (<i>l</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="item-width" placeholder="6" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateItemPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi ($t$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi (<i>t</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="item-height-balok" placeholder="15" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateItemPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
@@ -522,15 +522,15 @@
             <!-- Input Dimensi Tabung -->
             <div id="item-tabung-fields" class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Diameter ($d$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Diameter (<i>d</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="item-diameter" placeholder="6" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateItemPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">Jari-jari ($r$): <span id="item-radius-hint" class="font-mono font-semibold text-slate-700">0.00 cm</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">Jari-jari (<i>r</i>): <span id="item-radius-hint" class="font-mono font-semibold text-slate-700">0.00 cm</span></p>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi ($t$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tinggi (<i>t</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="0.01" id="item-height-tabung" placeholder="20" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-8" oninput="updateItemPreview()" />
                   <span class="absolute right-2.5 top-2.5 text-xs text-slate-400">cm</span>
@@ -697,18 +697,18 @@
           <!-- Input Lembaran Karton -->
           <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
             <h3 class="text-base font-bold text-slate-900">Parameter Lembaran Karton</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">Keempat sudut karton berukuran $P \times L$ dipotong persegi sebesar $x \times x$ lalu dilipat ke atas membentuk tinggi wadah.</p>
+            <p class="text-xs text-slate-500 leading-relaxed">Keempat sudut karton berukuran <i>P</i> × <i>L</i> dipotong persegi sebesar <i>x</i> × <i>x</i> lalu dilipat ke atas membentuk tinggi wadah.</p>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Panjang Karton ($P$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Panjang Karton (<i>P</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="1" id="opt-box-P" value="40" class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-9" oninput="calculateBoxOptimization()" />
                   <span class="absolute right-3 top-2.5 text-xs text-slate-400">cm</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Lebar Karton ($L$)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Lebar Karton (<i>L</i>)</label>
                 <div class="relative">
                   <input type="number" step="any" min="1" id="opt-box-L" value="30" class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none pr-9" oninput="calculateBoxOptimization()" />
                   <span class="absolute right-3 top-2.5 text-xs text-slate-400">cm</span>
@@ -717,7 +717,7 @@
             </div>
 
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
-              <span>Domain Valid Potongan ($x$):</span>
+              <span>Domain Valid Potongan (<i>x</i>):</span>
               <span id="opt-box-domain" class="font-mono font-bold text-slate-800">0 &lt; x &lt; 15,00 cm</span>
             </div>
 
@@ -745,26 +745,26 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
               <div class="p-4 rounded-xl bg-brand-50/70 border border-brand-100">
-                <span class="text-xs font-semibold text-brand-700">Potongan Optimal ($x_{\text{opt}}$)</span>
+                <span class="text-xs font-semibold text-brand-700">Potongan Optimal (<i>x</i><sub>opt</sub>)</span>
                 <p id="opt-box-xopt" class="text-2xl font-extrabold text-brand-700 font-mono mt-1">5,66 cm</p>
-                <span class="text-[11px] text-brand-600">Tinggi kardus ($t = x_{\text{opt}}$)</span>
+                <span class="text-[11px] text-brand-600">Tinggi kardus (<i>t</i> = <i>x</i><sub>opt</sub>)</span>
               </div>
 
               <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200">
-                <span class="text-xs font-semibold text-emerald-700">Volume Maksimum ($V_{\max}$)</span>
+                <span class="text-xs font-semibold text-emerald-700">Volume Maksimum (<i>V</i><sub>max</sub>)</span>
                 <p id="opt-box-vmax" class="text-2xl font-extrabold text-emerald-700 font-mono mt-1">3.032,30 cm³</p>
                 <span class="text-[11px] text-emerald-600">Kapasitas terbesar dicapai</span>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <span class="text-xs font-semibold text-slate-600">Dimensi Akhir ($p \times l \times t$)</span>
+                <span class="text-xs font-semibold text-slate-600">Dimensi Akhir (<i>p</i> × <i>l</i> × <i>t</i>)</span>
                 <p id="opt-box-dims" class="text-sm font-extrabold text-slate-900 font-mono mt-2">28,69 × 18,69 × 5,66 cm</p>
-                <span class="text-[11px] text-slate-500">Alas $(P-2x) \times (L-2x)$</span>
+                <span class="text-[11px] text-slate-500">Alas (<i>P</i> − 2<i>x</i>) × (<i>L</i> − 2<i>x</i>)</span>
               </div>
             </div>
 
             <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-900 flex items-center justify-between flex-wrap gap-2">
-              <span><strong>Akar Kuadratik Ditolak:</strong> <span id="opt-box-xrej" class="font-mono font-semibold">x₂ = 17,68 cm</span> (di luar domain $x &lt; 15,00\text{ cm}$ karena menghasilkan panjang/lebar negatif).</span>
+              <span><strong>Akar Kuadratik Ditolak:</strong> <span id="opt-box-xrej" class="font-mono font-semibold">x₂ = 17,68 cm</span> (di luar domain <i>x</i> &lt; <span id="opt-box-domain-limit">15,00</span> cm karena menghasilkan panjang/lebar negatif).</span>
             </div>
           </div>
         </div>
@@ -788,8 +788,8 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <div class="flex items-center justify-between mb-3">
                 <div>
-                  <h3 class="text-base font-bold text-slate-900">Kurva Fungsi Volume $V(x)$</h3>
-                  <p class="text-xs text-slate-500">Titik puncak hijau menandai $(x_{\text{opt}}, V_{\max})$.</p>
+                  <h3 class="text-base font-bold text-slate-900">Kurva Fungsi Volume <i>V</i>(<i>x</i>)</h3>
+                  <p class="text-xs text-slate-500">Titik puncak hijau menandai (<i>x</i><sub>opt</sub>, <i>V</i><sub>max</sub>).</p>
                 </div>
               </div>
               <div class="h-64 w-full">
@@ -802,7 +802,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-base font-bold text-slate-900">Simulasi Lipatan Kardus 3D</h3>
-                  <p class="text-xs text-slate-500">Geser nilai $x$ untuk melihat perubahan bentuk & volume kardus.</p>
+                  <p class="text-xs text-slate-500">Geser nilai <i>x</i> untuk melihat perubahan bentuk & volume kardus.</p>
                 </div>
                 <button onclick="setBoxSliderToOptimal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
                   Set ke Nilai Optimal
@@ -812,7 +812,7 @@
               <!-- Slider Kontrol x -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between text-xs font-semibold">
-                  <span class="text-slate-700">Tinggi Potongan ($x$): <span id="opt-box-slider-val" class="font-mono text-brand-600 font-bold">5,66 cm</span></span>
+                  <span class="text-slate-700">Tinggi Potongan (<i>x</i>): <span id="opt-box-slider-val" class="font-mono text-brand-600 font-bold">5,66 cm</span></span>
                   <span class="text-slate-700">Volume Saat Ini: <span id="opt-box-slider-vol" class="font-mono text-emerald-600 font-bold">3.032,30 cm³</span></span>
                 </div>
                 <input type="range" id="opt-box-slider" min="0.1" max="14.9" step="0.01" value="5.66" class="w-full accent-brand-600 cursor-pointer" oninput="onBoxSliderChange(this.value)" />
