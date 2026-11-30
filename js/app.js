@@ -64,16 +64,8 @@
         runCapacitySimulation();
         renderKaTeXInElement(target);
       } else if (pageId === 'optimization') {
-<<<<<<< HEAD
-        if (activeOptCase === 'box') {
-          calculateBoxOptimization();
-        } else {
-          calculateCylinderOptimization();
-        }
-        renderKaTeXInElement(target);
-=======
         calculateBoxOptimization();
->>>>>>> ba167a83e766a43db777be88801958a058ebb3e9
+        renderKaTeXInElement(target);
       } else if (pageId === 'history') {
         renderHistoryList();
         renderKaTeXInElement(target);
