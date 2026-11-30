@@ -63,14 +63,17 @@
       } else if (pageId === 'simulation') {
         populateSimulationDropdowns();
         runCapacitySimulation();
+        renderKaTeXInElement(target);
       } else if (pageId === 'optimization') {
         if (activeOptCase === 'box') {
           calculateBoxOptimization();
         } else {
           calculateCylinderOptimization();
         }
+        renderKaTeXInElement(target);
       } else if (pageId === 'history') {
         renderHistoryList();
+        renderKaTeXInElement(target);
       }
     }
 
@@ -931,4 +934,9 @@
       initStorage();
       updateDashboardStats();
       navigateTo('dashboard');
+    });
+
+    // Pastikan seluruh notasi KaTeX ($...$) pada halaman aktif ikut ter-render setelah script defer KaTeX selesai dimuat
+    window.addEventListener('load', () => {
+      renderKaTeXInElement(document.body);
     });
